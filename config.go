@@ -1,8 +1,8 @@
 package main
 
 import (
- 	"encoding/json/v2"
- 	"log"
+	"encoding/json/v2"
+	"log"
 	"os"
 	"path/filepath"
 )
