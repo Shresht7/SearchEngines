@@ -11,6 +11,13 @@ import (
 
 func main() {
 
+	searchEngines, err := loadConfigFile()
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(searchEngines)
+
 	// Ensure that we have a query
 	if len(os.Args) <= 1 {
 		fmt.Println("usage: search-engine <query>")
@@ -30,7 +37,7 @@ func main() {
 	searchQueryUrl := strings.Replace(searchEngineUrl, "%s", urlEncodedQuery, -1)
 
 	fmt.Println(searchQueryUrl)
-	openURL(searchQueryUrl)
+//	openURL(searchQueryUrl)
 }
 
 // Launch the given `url` in the default browser
