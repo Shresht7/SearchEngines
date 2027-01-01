@@ -7,7 +7,9 @@ import (
 	"path/filepath"
 )
 
-func loadConfigFile() ([]SearchEngine, error) {
+type SearchEngines = map[string]SearchEngine
+
+func loadConfigFile() (SearchEngines, error) {
 
 	homedir, err := os.UserHomeDir()
 	if err != nil {
@@ -27,5 +29,10 @@ func loadConfigFile() ([]SearchEngine, error) {
 		log.Fatalf("Unable to parse JSON: %v", err)
 	}
 
-	return searchEngines, nil
+	var searchEnginesConfiguration = make(SearchEngines)
+	for _, engine := range searchEngines {
+		searchEnginesConfiguration[engine.Shortcut] = engine
+	}
+
+	return searchEnginesConfiguration, nil
 }

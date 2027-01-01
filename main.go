@@ -16,7 +16,9 @@ func main() {
 		panic(err)
 	}
 
-	fmt.Println(searchEngines)
+	for key, value := range searchEngines {
+		fmt.Println(key, value)
+	}
 
 	// Ensure that we have a query
 	if len(os.Args) <= 1 {
